@@ -1,5 +1,7 @@
 # xchacha v5
 
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 Windows desktop and command-line tool for encrypting and decrypting XCH2 files. It uses
 libsodium for Argon2id key derivation and XChaCha20-Poly1305 Secretstream.
 XCH2 files are compatible with v4.1.
@@ -18,6 +20,7 @@ XCH2 files are compatible with v4.1.
 | `src/password.cpp`, `src/password.h` | Shared password validation and UTF-16 to UTF-8 conversion |
 | `src/secure_memory.h` | Locked allocations, password storage and memory wiping |
 | `src/win32.h` | Shared Win32 declarations and error formatting |
+| `build.ps1` | Builds the two executables and optionally creates the release ZIP |
 
 ## Build
 
@@ -32,30 +35,20 @@ toolchain, use a matching libsodium build. Update the headers, archive, and
 From the repository root, run this in PowerShell.
 
 ```powershell
-$resource = Join-Path $env:TEMP 'xchacha_v5_gui.o'
-$sources = @(
-    'xchacha_v5.cpp', 'src/console.cpp', 'src/file_io.cpp',
-    'src/file_operation.cpp', 'src/password.cpp', 'src/xch2.cpp'
-)
-$options = @(
-    '-std=c++17', '-O2', '-s', '-DSODIUM_STATIC', '-I./libsodium/include',
-    '-static', './libsodium/lib/libsodium.a', '-lws2_32', '-liphlpapi',
-    '-ladvapi32', '-lshell32'
-)
-windres --codepage=65001 src/gui.rc -O coff -o $resource
-if ($LASTEXITCODE -ne 0) { throw 'Failed to build the Windows resources.' }
-g++ @sources src/gui.cpp src/localization.cpp $resource @options `
-    -mwindows -lole32 -luuid -o xchacha_v5.exe
-if ($LASTEXITCODE -ne 0) { throw 'Failed to build xchacha_v5.exe.' }
-g++ @sources @options -mconsole -DXCHACHA_CONSOLE_ONLY -o xchacha_cli.exe
+.\build.ps1
 ```
 
 ## Windows release
 
-Package `xchacha_v5.exe` and `xchacha_cli.exe` in the same ZIP as the project's
-[MIT license](LICENSE) and a copy of [libsodium's ISC license](libsodium/LICENSE)
-named `LICENSE-libsodium.txt`. Both executables link libsodium statically and
-can run without a separate libsodium DLL.
+Download and extract `xchacha-windows-x64.zip` from
+[GitHub Releases](https://github.com/morld-han/My_xchacha/releases). It contains
+both executables, the project's [MIT license](LICENSE), and
+[libsodium's ISC license](libsodium/LICENSE). Both executables run without a
+separate libsodium DLL.
+
+To create the ZIP locally, run `.\build.ps1 -Package`. When a version tag
+such as `v5.1.0` is pushed, the [release workflow](.github/workflows/release.yml)
+builds the tagged source and attaches the ZIP to a GitHub Release draft.
 
 ## Graphical window
 

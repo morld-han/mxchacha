@@ -1,0 +1,50 @@
+name: Draft Windows release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-binutils
+      - name: Build and package
+        shell: pwsh
+        env:
+          MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $env:Path = "$(Join-Path $env:MSYS2_ROOT 'mingw64/bin');$env:Path"
+          $release = Join-Path $env:RUNNER_TEMP 'xchacha-release'
+          ./build.ps1 -Package -OutputDirectory $release
+          & (Join-Path $release 'xchacha_cli.exe') --help
+          if ($LASTEXITCODE -ne 0) { throw 'CLI smoke test failed.' }
+      - name: Create draft with the Windows x64 ZIP
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --json isDraft *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "A release already exists for $env:GITHUB_REF_NAME."
+            exit 0
+          }
+          $zip = Join-Path $env:RUNNER_TEMP 'xchacha-release/xchacha-windows-x64.zip'
+          gh release create $env:GITHUB_REF_NAME $zip --repo $env:GITHUB_REPOSITORY `
+            --draft --verify-tag --title "xchacha $env:GITHUB_REF_NAME" --generate-notes
+          if ($LASTEXITCODE -ne 0) { throw 'Could not create the GitHub release draft.' }
