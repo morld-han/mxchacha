@@ -4,7 +4,7 @@
 
 xchacha 是一款 Windows XCH2 文件加解密工具，提供图形界面和命令行。
 它使用 libsodium 的 Argon2id 派生密钥，并通过 XChaCha20-Poly1305
-Secretstream 加解密。XCH2 文件与 v4.1 兼容。
+Secretstream 加解密。
 
 ## 源码结构
 

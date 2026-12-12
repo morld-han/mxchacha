@@ -5,7 +5,6 @@
 xchacha は、XCH2 ファイルを暗号化・復号する Windows 用ツールです。
 グラフィカル画面とコマンドラインに対応しています。鍵導出には libsodium の Argon2id、
 ファイルの処理には XChaCha20-Poly1305 Secretstream を使用します。
-XCH2 ファイルは v4.1 と互換性があります。
 
 ## ソース構成
 

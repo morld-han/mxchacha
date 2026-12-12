@@ -4,7 +4,6 @@
 
 Windows desktop and command-line tool for encrypting and decrypting XCH2 files. It uses
 libsodium for Argon2id key derivation and XChaCha20-Poly1305 Secretstream.
-XCH2 files are compatible with v4.1.
 
 ## Source layout
 
