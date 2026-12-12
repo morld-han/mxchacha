@@ -2,8 +2,8 @@
 
 #include "secure_memory.h"
 
-namespace xchacha {
+namespace mxchacha {
 
 SecurePassword get_password(const wchar_t* prompt);
 
-} // namespace xchacha
+} // namespace mxchacha

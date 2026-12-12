@@ -3,7 +3,7 @@
 #include "file_io.h"
 #include "xch2.h"
 
-namespace xchacha {
+namespace mxchacha {
 
 enum class Mode { encrypt, decrypt };
 
@@ -22,4 +22,4 @@ private:
     TempFile temp_;
 };
 
-} // namespace xchacha
+} // namespace mxchacha

@@ -7,7 +7,7 @@
 #include <cwchar>
 #include <iostream>
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace {
 
@@ -274,4 +274,4 @@ SecurePassword get_password(const wchar_t* prompt) {
     return password_from_utf16(wide_chars, length);
 }
 
-} // namespace xchacha
+} // namespace mxchacha

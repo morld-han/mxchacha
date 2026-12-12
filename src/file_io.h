@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <filesystem>
 
-namespace xchacha {
+namespace mxchacha {
 
 // Read-only input with Win32 sharing restrictions.
 class InputFile {
@@ -52,4 +52,4 @@ void validate_paths(const std::filesystem::path& input_path,
                     const std::filesystem::path& output_path);
 void cleanup_orphan_temp_files(const std::filesystem::path& output);
 
-} // namespace xchacha
+} // namespace mxchacha

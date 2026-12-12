@@ -8,7 +8,7 @@
 #include <stdexcept>
 #include <utility>
 
-namespace xchacha {
+namespace mxchacha {
 
 using Byte = unsigned char;
 
@@ -121,4 +121,4 @@ inline bool passwords_equal(
     return sodium_memcmp(a.data(), b.data(), a.size()) == 0;
 }
 
-} // namespace xchacha
+} // namespace mxchacha

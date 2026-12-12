@@ -11,7 +11,7 @@
 #include <shobjidl.h>
 #include <shlobj.h>
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace fs = std::filesystem;
 
@@ -356,4 +356,4 @@ int run_gui(const fs::path& initial_input) {
     }
 }
 
-} // namespace xchacha
+} // namespace mxchacha

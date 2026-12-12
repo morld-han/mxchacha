@@ -1,7 +1,7 @@
 #include "password.h"
 #include "win32.h"
 
-namespace xchacha {
+namespace mxchacha {
 
 SecurePassword password_from_utf16(const wchar_t* text, size_t length) {
     if (length > MAX_PASSWORD_UNITS)
@@ -26,4 +26,4 @@ SecurePassword password_from_utf16(const wchar_t* text, size_t length) {
     return SecurePassword(std::move(utf8), static_cast<size_t>(needed));
 }
 
-} // namespace xchacha
+} // namespace mxchacha

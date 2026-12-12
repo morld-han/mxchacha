@@ -1,6 +1,6 @@
 #include "file_operation.h"
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace fs = std::filesystem;
 
@@ -28,4 +28,4 @@ void FileOperation::run(SecurePassword& password) {
         decrypt_file(input_, header_, output_, temp_, password);
 }
 
-} // namespace xchacha
+} // namespace mxchacha

@@ -13,7 +13,7 @@
 #include <aclapi.h>
 #include <sddl.h>
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace fs = std::filesystem;
 
@@ -95,7 +95,7 @@ void set_delete_disposition(HANDLE h, bool remove) {
 // the same Windows user can create an identical file; a process running as an
 // administrator can too. Against other unprivileged users it does hold, because
 // they cannot set the owner of a file they create and cannot make the DACL
-// theirs. See SECURITY-FIXES.md.
+// theirs.
 
 struct CleanupSecurityContext {
     std::vector<Byte> token_owner;
@@ -524,7 +524,7 @@ void validate_paths(const fs::path& input_path, const fs::path& output_path) {
     if (!fs::is_regular_file(input_status))
         throw LocalizedError(Message::input_type, "Input is not a regular file");
 
-    // C5: symlink_status() also rejects a dangling symbolic link at the
+    // symlink_status() also rejects a dangling symbolic link at the
     // destination, which fs::exists() would have passed.
     const fs::file_status output_status =
         fs::symlink_status(output_path, ec);
@@ -619,4 +619,4 @@ void cleanup_orphan_temp_files(const fs::path& output) {
     }
 }
 
-} // namespace xchacha
+} // namespace mxchacha

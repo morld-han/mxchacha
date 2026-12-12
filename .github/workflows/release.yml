@@ -1,4 +1,4 @@
-name: Draft Windows release
+name: Draft mxchacha Windows release
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: mxchacha-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -30,9 +30,9 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           $env:Path = "$(Join-Path $env:MSYS2_ROOT 'mingw64/bin');$env:Path"
-          $release = Join-Path $env:RUNNER_TEMP 'xchacha-release'
+          $release = Join-Path $env:RUNNER_TEMP 'mxchacha-release'
           ./build.ps1 -Package -OutputDirectory $release
-          & (Join-Path $release 'xchacha_cli.exe') --help
+          & (Join-Path $release 'mxchacha_cli.exe') --help
           if ($LASTEXITCODE -ne 0) { throw 'CLI smoke test failed.' }
       - name: Create draft with the Windows x64 ZIP
         shell: pwsh
@@ -44,7 +44,7 @@ jobs:
             Write-Host "A release already exists for $env:GITHUB_REF_NAME."
             exit 0
           }
-          $zip = Join-Path $env:RUNNER_TEMP 'xchacha-release/xchacha-windows-x64.zip'
+          $zip = Join-Path $env:RUNNER_TEMP 'mxchacha-release/mxchacha-windows-x64.zip'
           gh release create $env:GITHUB_REF_NAME $zip --repo $env:GITHUB_REPOSITORY `
-            --draft --verify-tag --title "xchacha $env:GITHUB_REF_NAME" --generate-notes
+            --draft --verify-tag --title "mxchacha $env:GITHUB_REF_NAME" --generate-notes
           if ($LASTEXITCODE -ne 0) { throw 'Could not create the GitHub release draft.' }

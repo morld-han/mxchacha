@@ -7,10 +7,10 @@
 
 #include <string>
 
-namespace xchacha {
+namespace mxchacha {
 
 inline std::string win32_error(const char* what, DWORD code) {
     return std::string(what) + " (Win32 error " + std::to_string(code) + ")";
 }
 
-} // namespace xchacha
+} // namespace mxchacha

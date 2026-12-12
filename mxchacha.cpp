@@ -1,12 +1,4 @@
 // XCH2 file encryptor / decryptor for Windows (libsodium).
-//
-// v5: behavioural fixes and hardening derived from xchacha_v4_1.cpp.
-// The XCH2 container format, the Argon2id parameters and the Secretstream
-// usage are unchanged, so files written by v4.1 remain readable and v4.1 can
-// still read files written here. See CHANGES.md in this directory for the
-// first review, and SECURITY-FIXES.md for the orphan-cleanup ownership checks,
-// the short-read handling and the Unicode backspace fix. The container format,
-// Argon2id parameters, AAD and record semantics are unchanged.
 
 #include "src/console.h"
 #include "src/file_operation.h"
@@ -28,7 +20,7 @@ std::vector<std::wstring> get_arguments() {
     LPWSTR* raw = CommandLineToArgvW(GetCommandLineW(), &count);
     if (!raw) {
         throw std::runtime_error(
-            xchacha::win32_error("Cannot parse the command line", GetLastError()));
+            mxchacha::win32_error("Cannot parse the command line", GetLastError()));
     }
     std::vector<std::wstring> args;
     try {
@@ -54,15 +46,13 @@ void write_cli(DWORD channel, std::string_view message) {
 } // namespace
 
 int main() {
-    using namespace xchacha;
+    using namespace mxchacha;
 
     try {
-        // A1: take the arguments as UTF-16 from the command line. The C runtime
-        // argv[] is encoded in the ANSI code page, so non-ASCII names were
-        // mis-decoded by fs::u8path().
+        // Read UTF-16 arguments to preserve Unicode paths.
         const std::vector<std::wstring> args = get_arguments();
         bool help = args.size() == 2 && args[1] == L"--help";
-#ifdef XCHACHA_CONSOLE_ONLY
+#ifdef MXCHACHA_CONSOLE_ONLY
         help = help || args.size() == 1;
 #else
         if (args.size() <= 2 && !help)
@@ -76,9 +66,9 @@ int main() {
         if (args.size() != 4 || help) {
             write_cli(help ? STD_OUTPUT_HANDLE : STD_ERROR_HANDLE,
                 "Usage:\r\n"
-                "  xchacha_v5.exe [input]      Open the graphical window\r\n"
-                "  xchacha_cli.exe input output /e\r\n"
-                "  xchacha_cli.exe input output /d\r\n");
+                "  mxchacha.exe [input]      Open the graphical window\r\n"
+                "  mxchacha_cli.exe input output /e\r\n"
+                "  mxchacha_cli.exe input output /d\r\n");
             return help ? 0 : 1;
         }
 
@@ -99,8 +89,7 @@ int main() {
         SecurePassword password = get_password(L"Password: ");
 
         if (encrypt) {
-            // A2: a typo on a single prompt would produce a file nobody can
-            // decrypt. The second copy is compared and released immediately.
+            // Confirm the password before encrypting and release the second copy.
             SecurePassword confirmation =
                 get_password(L"Confirm password: ");
             if (!passwords_equal(password, confirmation))

@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace xchacha {
+namespace mxchacha {
 
 enum class Message {
     empty, title, language, input, output, browse, save, operation, encrypt,
@@ -24,4 +24,4 @@ public:
     const Message message;
 };
 
-} // namespace xchacha
+} // namespace mxchacha

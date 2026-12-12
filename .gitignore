@@ -1,6 +1,6 @@
-/xchacha_v5.exe
-/xchacha_cli.exe
-/xchacha-windows-x64.zip
+/mxchacha.exe
+/mxchacha_cli.exe
+/mxchacha-windows-x64.zip
 /libsodium/bin/
 /libsodium/lib/*
 !/libsodium/lib/libsodium.a

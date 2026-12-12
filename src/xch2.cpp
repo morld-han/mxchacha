@@ -6,7 +6,7 @@
 #include <cstring>
 #include <vector>
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace fs = std::filesystem;
 
@@ -359,4 +359,4 @@ void decrypt_file(
     temp.commit(output_path);
 }
 
-} // namespace xchacha
+} // namespace mxchacha

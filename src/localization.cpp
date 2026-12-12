@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <iterator>
 
-namespace xchacha {
+namespace mxchacha {
 
 namespace {
 
@@ -13,7 +13,7 @@ constexpr const wchar_t* names[] = {L"English", L"简体中文", L"日本語"};
 // English, Simplified Chinese and Japanese, in Message order.
 constexpr const wchar_t* strings[][std::size(names)] = {
     {L"", L"", L""},
-    {L"XCH2 File Encryption", L"XCH2 文件加密", L"XCH2 ファイル暗号化"},
+    {L"mxchacha - XCH2 File Encryption", L"mxchacha - XCH2 文件加密", L"mxchacha - XCH2 ファイル暗号化"},
     {L"&Language", L"语言(&L)", L"言語(&L)"},
     {L"&Input file", L"输入文件(&I)", L"入力ファイル(&I)"},
     {L"O&utput file", L"导出文件(&U)", L"出力ファイル(&U)"},
@@ -36,7 +36,7 @@ constexpr const wchar_t* strings[][std::size(names)] = {
     {L"Open", L"打开", L"開く"},
     {L"Save", L"保存", L"保存"},
     {L"Cannot use the Windows file dialog.", L"无法使用 Windows 文件对话框。", L"Windows のファイルダイアログを使用できません。"},
-    {L"Cannot open the XCH2 window.", L"无法打开 XCH2 窗口。", L"XCH2 ウィンドウを開けません。"},
+    {L"Cannot open the mxchacha window.", L"无法打开 mxchacha 窗口。", L"mxchacha のウィンドウを開けません。"},
     {L"Cannot initialize the encryption library.", L"无法初始化加密库。", L"暗号化ライブラリを初期化できません。"},
     {L"Enter a password.", L"请输入密码。", L"パスワードを入力してください。"},
     {L"Use at most 4094 UTF-16 code units in the password.", L"密码最多允许 4094 个 UTF-16 代码单元。", L"パスワードは UTF-16 コード単位で 4094 以下にしてください。"},
@@ -81,4 +81,4 @@ const wchar_t* translated(Language language, Message message) {
     return strings[static_cast<size_t>(message)][static_cast<size_t>(language)];
 }
 
-} // namespace xchacha
+} // namespace mxchacha

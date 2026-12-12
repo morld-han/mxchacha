@@ -5,7 +5,7 @@
 #include <array>
 #include <filesystem>
 
-namespace xchacha {
+namespace mxchacha {
 
 class InputFile;
 class TempFile;
@@ -32,4 +32,4 @@ void decrypt_file(
     SecurePassword& password
 );
 
-} // namespace xchacha
+} // namespace mxchacha

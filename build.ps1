@@ -13,11 +13,11 @@ if ($LASTEXITCODE -ne 0 -or $target -ne 'x86_64-w64-mingw32') {
     throw 'This build requires an x64 MinGW-w64 g++ on PATH.'
 }
 
-$gui = Join-Path $outputPath 'xchacha_v5.exe'
-$cli = Join-Path $outputPath 'xchacha_cli.exe'
-$resource = Join-Path ([IO.Path]::GetTempPath()) ('xchacha-' + [guid]::NewGuid() + '.o')
+$gui = Join-Path $outputPath 'mxchacha.exe'
+$cli = Join-Path $outputPath 'mxchacha_cli.exe'
+$resource = Join-Path ([IO.Path]::GetTempPath()) ('mxchacha-' + [guid]::NewGuid() + '.o')
 $sources = @(
-    'xchacha_v5.cpp', 'src/console.cpp', 'src/file_io.cpp',
+    'mxchacha.cpp', 'src/console.cpp', 'src/file_io.cpp',
     'src/file_operation.cpp', 'src/password.cpp', 'src/xch2.cpp'
 )
 $options = @(
@@ -31,16 +31,16 @@ try {
     & windres --codepage=65001 src/gui.rc -O coff -o $resource
     if ($LASTEXITCODE -ne 0) { throw 'Failed to build the Windows resources.' }
     & g++ @sources src/gui.cpp src/localization.cpp $resource @options -mwindows -lole32 -luuid -o $gui
-    if ($LASTEXITCODE -ne 0) { throw 'Failed to build xchacha_v5.exe.' }
-    & g++ @sources @options -mconsole -DXCHACHA_CONSOLE_ONLY -o $cli
-    if ($LASTEXITCODE -ne 0) { throw 'Failed to build xchacha_cli.exe.' }
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to build mxchacha.exe.' }
+    & g++ @sources @options -mconsole -DMXCHACHA_CONSOLE_ONLY -o $cli
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to build mxchacha_cli.exe.' }
 
     if ($Package) {
-        $zipPath = Join-Path $outputPath 'xchacha-windows-x64.zip'
-        $tempZip = Join-Path $outputPath ('xchacha-' + [guid]::NewGuid() + '.zip')
+        $zipPath = Join-Path $outputPath 'mxchacha-windows-x64.zip'
+        $tempZip = Join-Path $outputPath ('mxchacha-' + [guid]::NewGuid() + '.zip')
         $files = [ordered]@{
-            'xchacha_v5.exe'        = $gui
-            'xchacha_cli.exe'       = $cli
+            'mxchacha.exe'        = $gui
+            'mxchacha_cli.exe'       = $cli
             'LICENSE'               = Join-Path $PSScriptRoot 'LICENSE'
             'LICENSE-libsodium.txt' = Join-Path $PSScriptRoot 'libsodium/LICENSE'
         }
