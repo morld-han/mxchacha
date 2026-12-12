@@ -21,9 +21,15 @@ XCH2 files are compatible with v4.1.
 
 ## Build
 
-Use MinGW-w64 with C++17 support and `windres`, plus a static libsodium build for
-the same architecture. From the repository root, run this in PowerShell. Adjust
-the libsodium paths if you use an installation outside the repository.
+Use a Windows x64 MinGW-w64 toolchain with C++17 support and `windres`.
+The repository bundles the headers and static archive from the
+[libsodium 1.0.22 MinGW release](https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-mingw.tar.gz).
+This lets a fresh clone build with the same dependency version without a
+separate libsodium installation. To build for a different architecture or
+toolchain, use a matching libsodium build. Update the headers, archive, and
+[ISC license](libsodium/LICENSE) together when changing the bundled version.
+
+From the repository root, run this in PowerShell.
 
 ```powershell
 $resource = Join-Path $env:TEMP 'xchacha_v5_gui.o'
@@ -32,8 +38,9 @@ $sources = @(
     'src/file_operation.cpp', 'src/password.cpp', 'src/xch2.cpp'
 )
 $options = @(
-    '-std=c++17', '-O2', '-s', '-I./libsodium/include', '-L./libsodium/lib',
-    '-static', '-lsodium', '-lws2_32', '-liphlpapi', '-ladvapi32', '-lshell32'
+    '-std=c++17', '-O2', '-s', '-DSODIUM_STATIC', '-I./libsodium/include',
+    '-static', './libsodium/lib/libsodium.a', '-lws2_32', '-liphlpapi',
+    '-ladvapi32', '-lshell32'
 )
 windres --codepage=65001 src/gui.rc -O coff -o $resource
 if ($LASTEXITCODE -ne 0) { throw 'Failed to build the Windows resources.' }
@@ -42,6 +49,13 @@ g++ @sources src/gui.cpp src/localization.cpp $resource @options `
 if ($LASTEXITCODE -ne 0) { throw 'Failed to build xchacha_v5.exe.' }
 g++ @sources @options -mconsole -DXCHACHA_CONSOLE_ONLY -o xchacha_cli.exe
 ```
+
+## Windows release
+
+Package `xchacha_v5.exe` and `xchacha_cli.exe` in the same ZIP as the project's
+[MIT license](LICENSE) and a copy of [libsodium's ISC license](libsodium/LICENSE)
+named `LICENSE-libsodium.txt`. Both executables link libsodium statically and
+can run without a separate libsodium DLL.
 
 ## Graphical window
 
